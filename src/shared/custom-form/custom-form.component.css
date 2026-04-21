@@ -1,0 +1,65 @@
+.cf-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cf-field.full {
+  grid-column: span 2;
+}
+
+.cf-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+}
+
+.cf-input {
+  font-size: 13px;
+  padding: 8px 10px;
+  border: 0.5px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  outline: none;
+  font-family: inherit;
+  width: 90%;
+  transition: border-color 0.15s;
+}
+
+.cf-input:focus {
+  border-color: #185FA5;
+  box-shadow: 0 0 0 2px rgba(55, 138, 221, 0.1);
+}
+
+textarea.cf-input {
+  resize: none;
+  height: 72px;
+  line-height: 1.5;
+}
+
+select.cf-input {
+  cursor: pointer;
+}
+
+.cf-radio-group {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 4px 0;
+}
+
+.cf-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+}

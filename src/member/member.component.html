@@ -1,0 +1,67 @@
+<!-- <button class="btn btn-primary" (click)="handleNewMember()">
+Add new Member
+</button>
+<ng-container *ngIf="openDetail">
+<app-member-details [isOpen]="openDetail"> </app-member-details>
+</ng-container>
+
+<app-table
+[columns]="column_names"
+[tableData]="tableData"
+></app-table> -->
+
+<div class="member-page">
+
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Members</h1>
+    <p class="page-subtitle">Manage gym memberships and member details</p>
+  </div>
+  <button class="btn btn-primary" (click)="handleNewMember()">
+    <span class="btn-icon">+</span> Add new member
+  </button>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card">
+    <span class="stat-label">Total members</span>
+    <span class="stat-value">{{ tableData.length }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Active this month</span>
+    <span class="stat-value">{{ tableData.length }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Memberships</span>
+    <span class="stat-value">{{ tableData.length }}</span>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <div class="table-card">
+    <div class="table-toolbar">
+      <div class="search-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="6.5" cy="6.5" r="4"/><path d="M10.5 10.5l3 3" stroke-linecap="round"/>
+        </svg>
+        <input class="search-input" [(ngModel)]="searchQuery" placeholder="Search members..." />
+      </div>
+      <span class="count-badge">{{ filteredData.length }} member{{ filteredData.length !== 1 ? 's' : '' }}</span>
+    </div>
+
+    <app-table
+      [columns]="column_names"
+      [tableData]="filteredData"
+      (rowClick)="handleRowClick($event)"
+    ></app-table>
+  </div>
+
+  <app-member-details
+    [isOpen]="openDetail"
+    [memberData]="selectedMember"
+    (closed)="openDetail = false"
+    (saved)="onSave($event)"
+  ></app-member-details>
+</div>
+
+</div>

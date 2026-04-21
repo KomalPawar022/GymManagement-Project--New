@@ -1,0 +1,50 @@
+<!-- <table class="table w-100 table-dark table-striped">
+<thead>
+  <tr>
+    <th *ngFor="let col of columns">{{col}}</th>
+  </tr>
+</thead>
+<tbody>
+  <tr *ngFor="let row of tableData" (click)="onRowClick(row)"
+  class="clickable-row">
+    <th *ngFor="let col of columns">{{row[col]}}</th>
+  </tr>
+</tbody>
+</table> -->
+
+<div class="table-card">
+<table>
+  <thead>
+    <tr>
+      <th *ngFor="let col of columns">{{ col }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr
+      *ngFor="let row of tableData"
+      (click)="onRowClick(row)"
+      class="clickable-row"
+    >
+      <td *ngFor="let col of columns; let i = index">
+
+        <ng-container *ngIf="i === 1; else defaultCell">
+          <div class="name-cell">
+            <div class="avatar">{{ getInitials(row[col]) }}</div>
+            {{ row[col] }}
+          </div>
+        </ng-container>
+
+        <ng-template #defaultCell>
+          <ng-container *ngIf="col === 'Membership'; else plainCell">
+            <span class="badge">{{ row[col] }}</span>
+          </ng-container>
+          <ng-template #plainCell>
+            <span [class.sr-num]="col === 'Sr. No.'">{{ row[col] }}</span>
+          </ng-template>
+        </ng-template>
+
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>

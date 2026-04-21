@@ -1,0 +1,37 @@
+<!-- <app-custom-form
+  [inputData]="inputData"
+  [dropdownOptions]="dropdownOptions"
+></app-custom-form> -->
+<div class="drawer-overlay" [class.open]="isOpen" (click)="onOverlayClick($event)">
+<div class="drawer">
+
+  <div class="drawer-header">
+    <div class="header-left">
+      <div class="header-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="5" r="3" stroke="#185FA5" stroke-width="1.2"/>
+          <path d="M2 13c0-2.761 2.686-5 6-5s6 2.239 6 5" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="drawer-title">Member Details</div>
+        <div class="drawer-subtitle">Fill in the member information below</div>
+      </div>
+    </div>
+    <button class="close-btn" (click)="onCancel()">✕</button>
+  </div>
+
+  <div class="drawer-body">
+    <app-custom-form
+      [inputData]="inputData"
+      [dropdownOptions]="dropdownOptions"
+    ></app-custom-form>
+  </div>
+
+  <div class="drawer-footer">
+    <button class="btn btn-cancel" (click)="onCancel()">Cancel</button>
+    <button class="btn btn-save" (click)="onSave()">Save Member</button>
+  </div>
+
+</div>
+</div>
